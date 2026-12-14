@@ -1,0 +1,16 @@
+{% extends "blogs/base.html" %}
+
+{% block page_header %}
+    <h1>Удаление публикации</h1>
+{% endblock page_header %}
+
+{% block content %}
+    <p>Вы действительно хотите удалить публикацию
+        «{{ post.title }}»? Это действие нельзя отменить.</p>
+    <form method="post" action="{% url 'blogs:post_delete' post.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a class="btn btn-outline-secondary"
+           href="{% url 'blogs:post_detail' post.id %}">Отмена</a>
+    </form>
+{% endblock content %}

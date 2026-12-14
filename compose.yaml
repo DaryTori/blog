@@ -1,0 +1,32 @@
+services:
+  web:
+    # Собрать образ по Dockerfile из текущего каталога.
+    build: .
+    # Автоматически запускать контейнер после перезагрузки сервера.
+    restart: unless-stopped
+    # Передать приложению настройки из локального файла .env
+    # (в архиве уже есть .env для локального запуска; для учебного
+    # сервера значения меняются в нём же — см. .env.example и README.md).
+    env_file:
+      - .env
+    ports:
+      # Опубликовать порт контейнера; адрес и внешний порт берутся из .env.
+      - "${APP_BIND_IP:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    volumes:
+      # Хранить SQLite-базу отдельно от контейнера: путь к базе
+      # задаётся в .env переменной SQLITE_PATH=/app/data/db.sqlite3,
+      # поэтому данные переживают пересоздание контейнера и образа.
+      - blog_data:/app/data
+    healthcheck:
+      # Регулярно проверять, отвечает ли Django внутри контейнера.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # Команду запуска (миграции + ститика + демо-данные + Gunicorn)
+    # выполняет ENTRYPOINT из Dockerfile — скрипт docker-entrypoint.sh.
+
+volumes:
+  # Именованный том не удаляется при обычном пересоздании контейнера.
+  blog_data:

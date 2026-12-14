@@ -1,0 +1,9 @@
+.git
+.env
+.venv
+ll_env
+__pycache__
+*.py[cod]
+db.sqlite3
+staticfiles
+Инструкция_запуска_Блог_Windows_10.pdf

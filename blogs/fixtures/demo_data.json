@@ -1,0 +1,78 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$JPg9g63O7K8KzGb3UVjpfJ$2j9Ab4NlZh4b+/5u6A7JObP8LXMUGbyQeaQWIpEoEQw=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@example.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-13T10:59:17.739Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$OL6vGneBpQ2FZHCBoAmp7j$Dyvkl2YNElWrrAOXpF4UUUR1I5Vle8Vz7+mf37hs5DY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "demo_user",
+    "first_name": "",
+    "last_name": "",
+    "email": "demo@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-13T11:02:07.005Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "blogs.blogpost",
+  "pk": 1,
+  "fields": {
+    "owner": 1,
+    "title": "Первые шаги в Django",
+    "text": "Начал изучать Django: проекты, приложения, миграции. Оказалось, что структура проекта понятна с первых минут, а каждая деталь описана в документации.",
+    "date_added": "2026-12-13T10:59:17.878Z"
+  }
+},
+{
+  "model": "blogs.blogpost",
+  "pk": 2,
+  "fields": {
+    "owner": 1,
+    "title": "Модели и миграции",
+    "text": "Модель описывает данные приложения, а миграции переносят изменения в базу. Сегодня добавил новое поле и перенёс существующие записи — безопасный перенос данных в действии.",
+    "date_added": "2026-12-13T10:59:17.878Z"
+  }
+},
+{
+  "model": "blogs.blogpost",
+  "pk": 3,
+  "fields": {
+    "owner": 1,
+    "title": "Формы Django",
+    "text": "ModelForm экономит время: поля строятся из модели, а валидация выполняется автоматически. Осталось подключить оформление через django-bootstrap4.",
+    "date_added": "2026-12-13T10:59:17.878Z"
+  }
+},
+{
+  "model": "blogs.blogpost",
+  "pk": 4,
+  "fields": {
+    "owner": 2,
+    "title": "Привет из демо-аккаунта",
+    "text": "Это публикация второго автора. Она показывает, что записи разных пользователей видны всем, но редактировать их может только автор.",
+    "date_added": "2026-12-13T11:02:07.145Z"
+  }
+}
+]
